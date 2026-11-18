@@ -1,1 +1,28 @@
 @import "./styles/reset.css";
+:root {
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.25rem; /* 20px */
+
+  --text-xl: 2rem; /* 32px */
+
+  --primary: #6c4cf5;
+  --primary-hover: #5a3de0;
+  --primary-soft: #eeeafe;
+
+  --background: #f7f8fc;
+  --surface: #fbf8f8;
+
+  --text-primary: #171a26;
+  --text-secondary: #6f7688;
+  --border: #e7e9f0;
+
+  --success: #25c77a;
+  --danger: #f34f6d;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  padding: 20px;
+}
