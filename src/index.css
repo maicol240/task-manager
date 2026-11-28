@@ -7,27 +7,28 @@
   --text-xl: 2rem; /* 32px */
 
   /* Brand */
-  --primary: #1e1b4b;
-  --accent: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-light: #e0e7ff;
+  --primary: #1f2937;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
 
   /* Surfaces */
   --background: #f8fafc;
   --surface: #ffffff;
-  --surface-hover: #f2f4ff;
+  --surface-hover: #f1f5f9;
 
   /* Text */
-  --text-primary: #111827;
-  --text-secondary: #6b7280;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
 
   /* Borders */
-  --border: #d7dbeb;
-  --border-input: #c7cbdc;
+  --border: #e2e8f0;
+  --border-input: #cbd5e1;
 
   /* Sidebar */
-  --sidebar-selected: #4c4b87;
-  --sidebar-divider: #4b4b70;
+  --sidebar-selected: #334155;
+  --sidebar-divider: #374151;
+  --sidebar-text-muted: #cbd5e1;
 
   /* Status */
   --danger: #dc2626;
@@ -45,11 +46,12 @@ body {
   background-color: var(--background);
   color: var(--text-primary);
   display: flex;
+  min-height: 100vh;
 }
 
 main {
   flex: 1;
-  padding: 14px 24px;
+  padding: 32px 40px;
 }
 
 header > p {
@@ -58,8 +60,9 @@ header > p {
 
 aside {
   width: 250px;
+  min-height: 100vh;
   background-color: var(--primary);
-  border-right: 1px solid var(--border);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
   padding: 24px 12px;
   color: var(--surface);
   display: flex;
@@ -86,7 +89,11 @@ aside nav a {
   gap: 8px;
   padding: 8px 12px;
   border-radius: var(--radius-md);
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
+  color: var(--surface);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 aside nav a:hover {
@@ -122,7 +129,7 @@ aside nav a svg {
 }
 
 .projects-heading h2 {
-  color: var(--accent-light);
+  color: var(--sidebar-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
