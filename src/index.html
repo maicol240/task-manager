@@ -6,12 +6,112 @@
     <title>Task Manager</title>
   </head>
   <body>
-    <aside></aside>
+    <aside>
+      <div class="brand-container">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-square-check preview-icon"
+        >
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="m16 9-5.5 5.5L8 12" />
+        </svg>
+        <h1 class="brand">Just Do It</h1>
+      </div>
+      <nav>
+        <ul>
+          <li>
+            <a href="#">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m3 6 2 2 3-3M11 7h10M3 13l2 2 3-3M11 14h10M11 21h10" />
+              </svg>
+              My Tasks
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18M12 14h.01" />
+              </svg>
+              Today
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              Upcoming
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+              Completed
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
 
-    <header>
-      <h1>My Tasks</h1>
-      <p>3 open &bull; 1 complete</p>
-    </header>
-    <main><ul class="task-list"></ul></main>
+    <main>
+      <header>
+        <h1>My Tasks</h1>
+        <p>3 open &bull; 1 complete</p>
+      </header>
+      <ul class="task-list"></ul>
+    </main>
   </body>
 </html>
