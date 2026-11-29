@@ -1,8 +1,6 @@
 import "./task-card.css";
 
-const taskList = document.querySelector(".task-list");
-
-export default function renderTaskCard(task) {
+export default function createTaskCard(task) {
   const taskCard = document.createElement("li");
   taskCard.className = "task-card";
   taskCard.dataset.taskId = task.id;
@@ -12,11 +10,10 @@ export default function renderTaskCard(task) {
   <input class="check-box" type="checkbox" name="complete" > 
 <div class="task-data">
 <h3 class="task-title">${task.title}</h3>
-<p class= "task-description">taskDescription</p>
+<p class= "task-description">${task.description}</p>
 <div class="task-meta">
 <p class="due-date">${task.dueDate} </p>
-<p class="project"> ${task.project}</p>
-</div>
+${task.project ? `<p class="project">${task.project}</p>` : ""}</div>
 
 </div>
 <div class="task-priority">${task.priority}</div>
@@ -34,7 +31,7 @@ export default function renderTaskCard(task) {
   const checkBox = taskCard.querySelector(".check-box");
   checkBox.checked = task.isComplete;
 
-  taskList.appendChild(taskCard);
+  return taskCard;
 }
 
 function updateTaskCard(cardNode, newData) {
