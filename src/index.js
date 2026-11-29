@@ -1,5 +1,6 @@
 import "./index.css";
-
+import createTaskForm from "./view/task-form/task-form.js";
+import TaskView from "./view/task-view.js";
 const seedTasks = [
   {
     id: crypto.randomUUID(),
@@ -58,3 +59,8 @@ const seedTasks = [
     isComplete: false,
   },
 ];
+createTaskForm();
+
+const taskView = new TaskView();
+
+taskView.renderTaskList(seedTasks);

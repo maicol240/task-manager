@@ -1,47 +1,43 @@
 .task-form {
-  border: 1px solid #ccc;
-  width: 320px;
-  border-radius: 10px;
-  padding: 10px 20px;
-  display: flex;
-  flex-direction: column;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 10px;
 }
 
 .task-form > p {
   font-size: var(--text-lg);
-  font-weight: 500;
-  margin-bottom: 20px;
+  font-weight: bold;
+  line-height: 24px;
 }
-.form-field {
+.field-container {
   display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
-  row-gap: 4px;
+  margin-top: 12px;
+  gap: 8px;
 }
 
 .form-field input {
-  border-radius: 10px;
-  border-width: 1px;
-  padding: 5px;
-}
-.form-field textarea {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  resize: vertical;
+  height: 42px;
 }
 
 .form-field select {
   border-radius: 10px;
   padding: 5px;
-  border-width: 1px;
+  width: 150px;
+  height: 42px;
 }
 
-.task-form > button[type="submit"] {
+.form-field input[type="text"] {
+  width: 350px;
+}
+
+.field-container > button[type="submit"] {
   padding: 10px 8px;
   background: var(--primary);
   color: white;
   border: none;
   border-radius: 5px;
   font-weight: 600;
+  height: 42px;
+  width: 120px;
 }
