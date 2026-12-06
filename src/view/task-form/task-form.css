@@ -1,43 +1,94 @@
 .task-form {
-  border: 1px solid #c7d2fe;
-  border-radius: 12px;
+  margin-top: 16px;
   padding: 20px;
-  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
 }
 
-.task-form > p {
+.task-form h2 {
+  color: var(--text-primary);
   font-size: var(--text-lg);
-  font-weight: bold;
-  line-height: 24px;
+  font-weight: 600;
+  line-height: 1.5;
 }
+
 .field-container {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin-top: 12px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.form-field input::placeholder {
+  color: var(--text-secondary);
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-light);
+  outline-offset: 1px;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 8px;
 }
 
-.form-field input {
-  height: 42px;
-}
-
-.form-field select {
-  border-radius: 10px;
-  padding: 5px;
-  width: 150px;
-  height: 42px;
-}
-
-.form-field input[type="text"] {
-  width: 350px;
-}
-
-.field-container > button[type="submit"] {
-  padding: 10px 8px;
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 5px;
+.form-actions button[type="submit"] {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  color: var(--surface);
   font-weight: 600;
-  height: 42px;
-  width: 120px;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.form-actions button[type="submit"]:hover {
+  background-color: var(--accent-hover);
+}
+
+.form-actions button[type="submit"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .form-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-actions button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-form {
+    padding: 16px;
+  }
+
+  .form-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

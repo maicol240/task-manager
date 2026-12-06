@@ -9,10 +9,9 @@ export default function createTaskCard(task) {
   
   <input class="check-box" type="checkbox" name="complete" > 
 <div class="task-data">
-<h3 class="task-title">${task.title}</h3>
-<p class= "task-description">${task.description}</p>
+<h3 class="task-title"></h3>
 <div class="task-meta">
-<p class="due-date">${task.dueDate} </p>
+${task.dueDate ? `<p class="due-date">${task.dueDate}</p>` : ""}
 ${task.project ? `<p class="project">${task.project}</p>` : ""}</div>
 
 </div>
@@ -28,6 +27,7 @@ ${task.project ? `<p class="project">${task.project}</p>` : ""}</div>
 
 `;
 
+  taskCard.querySelector(".task-title").textContent = task.title;
   const checkBox = taskCard.querySelector(".check-box");
   checkBox.checked = task.isComplete;
 
