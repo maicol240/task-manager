@@ -1,3 +1,0 @@
-export default createTaskCard(task);
-{
-}
