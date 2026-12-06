@@ -157,3 +157,12 @@ aside nav a svg {
   flex-direction: column;
   gap: 4px;
 }
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+}
