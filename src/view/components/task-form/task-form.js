@@ -1,8 +1,6 @@
 import "./task-form.css";
 
-const createTaskForm = (addTaskHandler) => {
-  const taskForm = document.querySelector(".task-form");
-
+const createTaskForm = (taskForm, addTaskHandler) => {
   taskForm.innerHTML = `
     <h2>Add New Task</h2>
     <div class="field-container">
