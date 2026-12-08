@@ -1,6 +1,11 @@
 import "./task-card.css";
 
-export default function createTaskCard(task, handleTaskEdit, handleTaskDelete) {
+export default function createTaskCard(
+  task,
+  handleTaskEdit,
+  handleTaskDelete,
+  handleTaskCompletion,
+) {
   const taskCard = document.createElement("li");
   taskCard.className = "task-card";
   taskCard.dataset.taskId = task.id;
@@ -40,6 +45,16 @@ export default function createTaskCard(task, handleTaskEdit, handleTaskDelete) {
 
   const checkBox = taskCard.querySelector(".check-box");
   checkBox.checked = task.isComplete;
+  checkBox.setAttribute("aria-label", `Complete ${task.title}`);
+  checkBox.addEventListener("change", () => {
+    const isComplete = checkBox.checked;
+    try {
+      handleTaskCompletion(task.id, isComplete);
+    } catch (error) {
+      checkBox.checked = !isComplete;
+      throw error;
+    }
+  });
 
   taskCard.querySelector(".edit").addEventListener("click", () => {
     handleTaskEdit(task);
