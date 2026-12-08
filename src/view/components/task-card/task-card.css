@@ -1,0 +1,160 @@
+.task-card {
+  display: grid;
+  grid-template-columns: 32px minmax(150px, 1fr) 76px 100px 94px 78px;
+  grid-template-areas: "check data priority date project actions";
+  align-items: center;
+  gap: 10px 18px;
+  min-height: 64px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+.task-card:hover {
+  background-color: #f2f4ff;
+}
+
+.check {
+  display: grid;
+  grid-area: check;
+  min-height: 44px;
+  place-items: center;
+}
+
+.check-box {
+  width: 20px;
+  height: 20px;
+  accent-color: #4f46e5;
+}
+
+.task-data {
+  grid-area: data;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.task-card:has(.check-box:checked) .task-title {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+.task-priority,
+.project {
+  width: max-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.task-priority {
+  grid-area: priority;
+  width: 76px;
+}
+
+.task-priority[data-priority="high"] {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.task-priority[data-priority="medium"] {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.task-priority[data-priority="low"] {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.due-date {
+  grid-area: date;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.project {
+  grid-area: project;
+  background-color: #e6e2ff;
+  color: #4338ca;
+  overflow-wrap: anywhere;
+}
+
+.project[data-project="work"],
+.project[data-project="coding"] {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.project[data-project="study"] {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.actions {
+  display: flex;
+  grid-area: actions;
+  justify-content: flex-end;
+}
+
+.actions button {
+  display: grid;
+  width: 38px;
+  height: 44px;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.actions button:hover {
+  background-color: #f2f4ff;
+  color: #4338ca;
+}
+
+.actions .delete:hover {
+  color: #991b1b;
+}
+
+.task-card button:focus-visible,
+.check-box:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .task-card {
+    grid-template-columns: 30px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "check data data actions"
+      "check priority date actions"
+      "check project project actions";
+    gap: 6px 12px;
+  }
+}
+
+@media (max-width: 767px) {
+  .task-card {
+    grid-template-columns: 32px minmax(0, 1fr) 80px;
+    grid-template-areas:
+      "check data actions"
+      "check priority actions"
+      "check date actions"
+      "check project actions";
+    gap: 6px 10px;
+    min-height: 112px;
+    padding: 13px 10px;
+  }
+}
