@@ -1,12 +1,12 @@
-class TaskService {
+export default class TaskService {
   #taskRepository;
 
   constructor(db) {
     this.#taskRepository = db;
   }
 
-  getAllTask() {
-    return this.#taskRepository.getAllTask();
+  getTasks() {
+    return this.#taskRepository.getAllTasks();
   }
 
   addTask(task) {
