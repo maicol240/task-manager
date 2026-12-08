@@ -1,6 +1,6 @@
 import "./task-card.css";
 
-export default function createTaskCard(task) {
+export default function createTaskCard(task, handleTaskEdit, handleTaskDelete) {
   const taskCard = document.createElement("li");
   taskCard.className = "task-card";
   taskCard.dataset.taskId = task.id;
@@ -40,6 +40,13 @@ export default function createTaskCard(task) {
 
   const checkBox = taskCard.querySelector(".check-box");
   checkBox.checked = task.isComplete;
+
+  const taskDeleteButton = taskCard.querySelector(".delete");
+  taskDeleteButton.addEventListener("click", function () {
+    const taskCard = this.closest(".task-card");
+    const taskId = taskCard.dataset.taskId;
+    handleTaskDelete(taskId);
+  });
 
   return taskCard;
 }
