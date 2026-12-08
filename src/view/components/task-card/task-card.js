@@ -41,6 +41,9 @@ export default function createTaskCard(
     const projectBadge = taskCard.querySelector(".project");
     projectBadge.textContent = task.project;
     projectBadge.dataset.project = task.project.toLowerCase();
+    if (task.projectColor) {
+      projectBadge.dataset.projectColor = task.projectColor;
+    }
   }
 
   const checkBox = taskCard.querySelector(".check-box");

@@ -22,19 +22,9 @@ export default defineConfig([
     },
   },
 
-  // Jest tests
-  {
-    files: ["**/*.test.js", "**/*.spec.js"],
-    languageOptions: {
-      globals: {
-        ...globals.jest,
-      },
-    },
-  },
-
   // Webpack / Node configuration
   {
-    files: ["webpack*.js", "*.config.js", "*.config.cjs"],
+    files: ["webpack*.js"],
     languageOptions: {
       sourceType: "commonjs",
       globals: {

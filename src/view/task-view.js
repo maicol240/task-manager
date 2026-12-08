@@ -5,9 +5,16 @@ export default class TaskView {
     this.taskList = document.querySelector(".task-list");
     this.formContainer = document.querySelector(".task-form");
     this.taskSummary = document.querySelector(".task-summary");
+    this.heading = document.querySelector("main header h1");
+  }
+
+  setContext(title, projects, projectId) {
+    this.heading.textContent = title;
+    this.taskForm.setProjects(projects, projectId ?? "");
   }
 
   renderTaskList(tasks) {
+    const focusWasInList = this.taskList.contains(document.activeElement);
     this.taskList.replaceChildren(
       ...tasks.map((task) =>
         createTaskCard(
@@ -19,6 +26,9 @@ export default class TaskView {
       ),
     );
     this.renderTaskSummary(tasks);
+    if (focusWasInList) {
+      (this.taskList.querySelector(".check-box") ?? this.heading).focus();
+    }
   }
   renderTaskSummary(tasks) {
     const complete = tasks.filter((task) => task.isComplete).length;
@@ -33,9 +43,12 @@ export default class TaskView {
   bindDeleteTask(deleteTaskHandler) {
     this.handleTaskDelete = (taskId) => {
       deleteTaskHandler(taskId);
-      if (this.taskForm.editingTaskId === taskId) {
-        this.taskForm.reset();
-      }
+      this.resetEditForDeletedTasks([taskId]);
     };
+  }
+  resetEditForDeletedTasks(taskIds) {
+    if (taskIds.includes(this.taskForm.editingTaskId)) {
+      this.taskForm.reset();
+    }
   }
 }

@@ -8,8 +8,6 @@ export default class TaskRepository {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }
 
-  /// will update task list for edits add or deletion
-
   getAllTasks() {
     return [...this.#tasks];
   }
@@ -27,6 +25,21 @@ export default class TaskRepository {
 
     this.#save();
   }
+
+  deleteProjectTasks(projectId) {
+    const deletedTaskIds = this.#tasks
+      .filter((task) => task.projectId === projectId)
+      .map((task) => task.id);
+    if (!deletedTaskIds.length) return deletedTaskIds;
+
+    const remainingTasks = this.#tasks.filter(
+      (task) => task.projectId !== projectId,
+    );
+    this.#save(remainingTasks);
+    this.#tasks = remainingTasks;
+    return deletedTaskIds;
+  }
+
   editTask(taskId, newData) {
     const index = this.#tasks.findIndex((task) => task.id === taskId);
     if (index === -1) return null;

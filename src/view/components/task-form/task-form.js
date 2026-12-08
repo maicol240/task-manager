@@ -4,7 +4,7 @@ const createTaskForm = (taskForm, submitTaskHandler) => {
   taskForm.innerHTML = `
     <h2>Add New Task</h2>
     <div class="field-container">
-      <div class="form-field title-field">
+      <div class="form-field">
         <input
           type="text"
           placeholder="What needs to be done?"
@@ -46,12 +46,12 @@ const createTaskForm = (taskForm, submitTaskHandler) => {
   const prioritySelect = taskForm.elements.namedItem("priority");
   const projectSelect = taskForm.elements.namedItem("project");
   let editingTaskId = null;
-  let projectOption;
+  let legacyProjectOption;
 
   function reset() {
     editingTaskId = null;
-    projectOption?.remove();
-    projectOption = undefined;
+    legacyProjectOption?.remove();
+    legacyProjectOption = undefined;
     taskForm.reset();
     heading.textContent = "Add New Task";
     submitButton.textContent = "+ Add Task";
@@ -67,12 +67,15 @@ const createTaskForm = (taskForm, submitTaskHandler) => {
     event.preventDefault();
 
     const formData = new FormData(taskForm);
+    const projectId = formData.get("project");
+    const legacyProject = projectId === "legacy";
     submitTaskHandler(
       {
         title: formData.get("title").trim(),
         dueDate: formData.get("due-date") || null,
         priority: formData.get("priority"),
-        project: formData.get("project") || null,
+        projectId: legacyProject ? null : projectId || null,
+        project: legacyProject ? legacyProjectOption.text : null,
       },
       editingTaskId,
     );
@@ -83,16 +86,37 @@ const createTaskForm = (taskForm, submitTaskHandler) => {
     get editingTaskId() {
       return editingTaskId;
     },
+    setProjects(projects, defaultProjectId) {
+      const selection = projectSelect.value;
+      projectSelect.replaceChildren(
+        new Option("No project", "", defaultProjectId === ""),
+        ...projects.map(
+          ({ id, name }) => new Option(name, id, id === defaultProjectId),
+        ),
+      );
+      if (legacyProjectOption) projectSelect.add(legacyProjectOption);
+
+      if (editingTaskId === null) {
+        projectSelect.value = defaultProjectId;
+      } else {
+        projectSelect.value = selection;
+        if (projectSelect.selectedIndex === -1) projectSelect.value = "";
+      }
+    },
     edit(task) {
       reset();
       editingTaskId = task.id;
       titleInput.value = task.title;
       dateInput.value = task.dueDate ?? "";
       prioritySelect.value = task.priority.toLowerCase();
-      if (task.project) {
-        projectOption = new Option(task.project, task.project);
-        projectSelect.add(projectOption);
-        projectSelect.value = task.project;
+      if (task.projectId) {
+        projectSelect.value = task.projectId;
+      } else if (task.project) {
+        legacyProjectOption = new Option(task.project, "legacy");
+        projectSelect.add(legacyProjectOption);
+        projectSelect.value = legacyProjectOption.value;
+      } else {
+        projectSelect.value = "";
       }
       heading.textContent = "Edit Task";
       submitButton.textContent = "Save Changes";
