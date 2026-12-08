@@ -9,14 +9,19 @@ export default class TaskView {
   renderTaskList(tasks) {
     this.taskList.replaceChildren(
       ...tasks.map((task) =>
-        createTaskCard(task, this.handleTaskEdit, this.handleTaskDelete),
+        createTaskCard(task, this.taskForm.edit, this.handleTaskDelete),
       ),
     );
   }
-  bindAddTask(addTaskHandler) {
-    createTaskForm(this.formContainer, addTaskHandler);
+  bindAddTask(submitTaskHandler) {
+    this.taskForm = createTaskForm(this.formContainer, submitTaskHandler);
   }
   bindDeleteTask(deleteTaskHandler) {
-    this.handleTaskDelete = deleteTaskHandler;
+    this.handleTaskDelete = (taskId) => {
+      deleteTaskHandler(taskId);
+      if (this.taskForm.editingTaskId === taskId) {
+        this.taskForm.reset();
+      }
+    };
   }
 }

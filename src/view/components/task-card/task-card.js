@@ -41,6 +41,10 @@ export default function createTaskCard(task, handleTaskEdit, handleTaskDelete) {
   const checkBox = taskCard.querySelector(".check-box");
   checkBox.checked = task.isComplete;
 
+  taskCard.querySelector(".edit").addEventListener("click", () => {
+    handleTaskEdit(task);
+  });
+
   const taskDeleteButton = taskCard.querySelector(".delete");
   taskDeleteButton.addEventListener("click", function () {
     const taskCard = this.closest(".task-card");

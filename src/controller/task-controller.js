@@ -9,8 +9,12 @@ export default class TaskController {
     this.taskView.bindDeleteTask(this.handleTaskDelete);
     this.renderTasks();
   }
-  handleTaskSubmit = (taskData) => {
-    this.taskService.addTask(taskData);
+  handleTaskSubmit = (taskData, taskId) => {
+    if (taskId === null) {
+      this.taskService.addTask(taskData);
+    } else {
+      this.taskService.editTask(taskId, taskData);
+    }
     this.renderTasks();
   };
   handleTaskDelete = (taskId) => {

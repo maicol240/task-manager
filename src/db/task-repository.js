@@ -4,8 +4,8 @@ export default class TaskRepository {
     this.#tasks = JSON.parse(localStorage.getItem("tasks")) || [];
   }
 
-  #save() {
-    localStorage.setItem("tasks", JSON.stringify(this.#tasks));
+  #save(tasks = this.#tasks) {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
   }
 
   /// will update task list for edits add or deletion
@@ -28,11 +28,14 @@ export default class TaskRepository {
     this.#save();
   }
   editTask(taskId, newData) {
-    const editedTask = this.#tasks.find((t) => t.id === taskId);
-    if (!editedTask) return null;
+    const index = this.#tasks.findIndex((task) => task.id === taskId);
+    if (index === -1) return null;
 
-    Object.assign(editedTask, newData);
-    this.save();
+    const editedTask = { ...this.#tasks[index], ...newData, id: taskId };
+    const tasks = [...this.#tasks];
+    tasks[index] = editedTask;
+    this.#save(tasks);
+    this.#tasks = tasks;
     return { ...editedTask };
   }
 }
