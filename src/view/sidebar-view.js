@@ -1,11 +1,49 @@
 export default class SidebarView {
   constructor() {
+    this.mobileViewport = window.matchMedia("(max-width: 767px)");
+    this.toggleButton = document.querySelector(".sidebar-toggle");
+    this.sidebar = document.querySelector("#sidebar");
+    this.main = document.querySelector("main");
     this.taskFilterLinks = [...document.querySelectorAll("[data-task-filter]")];
     this.addButton = document.querySelector(".add-project");
     this.form = document.querySelector(".project-form");
     this.nameInput = this.form.elements.namedItem("name");
     this.status = document.querySelector(".project-status");
     this.list = document.querySelector(".project-list");
+
+    this.toggleButton.addEventListener("click", () => {
+      const isOpen = this.toggleButton.getAttribute("aria-expanded") === "true";
+      this.toggleButton.setAttribute("data-interacted", "");
+      this.setMobileSidebarOpen(!isOpen);
+    });
+    const backdrop = document.querySelector(".sidebar-backdrop");
+    backdrop.addEventListener("click", () => this.closeMobileSidebar());
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") this.closeMobileSidebar();
+    });
+    this.mobileViewport.addEventListener("change", () => {
+      const focusWasInSidebar = this.sidebar.contains(document.activeElement);
+      this.setMobileSidebarOpen(false);
+      if (this.mobileViewport.matches && focusWasInSidebar) {
+        this.toggleButton.focus();
+      }
+    });
+    this.setMobileSidebarOpen(false);
+  }
+
+  setMobileSidebarOpen(isOpen) {
+    const isMobile = this.mobileViewport.matches;
+    this.toggleButton.setAttribute("aria-expanded", String(isMobile && isOpen));
+    this.sidebar.inert = isMobile && !isOpen;
+    this.main.inert = isMobile && isOpen;
+  }
+
+  closeMobileSidebar() {
+    const isOpen = this.toggleButton.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      this.setMobileSidebarOpen(false);
+      this.toggleButton.focus();
+    }
   }
 
   bindTaskFilters(selectFilter) {
@@ -13,6 +51,7 @@ export default class SidebarView {
       link.addEventListener("click", (event) => {
         event.preventDefault();
         selectFilter(link.dataset.taskFilter);
+        this.closeMobileSidebar();
       });
     }
   }
@@ -70,9 +109,10 @@ export default class SidebarView {
           "aria-pressed",
           String(project.id === activeProjectId),
         );
-        select.addEventListener("click", () =>
-          this.handlers.select(project.id),
-        );
+        select.addEventListener("click", () => {
+          this.handlers.select(project.id);
+          this.closeMobileSidebar();
+        });
 
         const remove = document.createElement("button");
         remove.type = "button";

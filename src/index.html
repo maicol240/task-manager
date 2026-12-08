@@ -6,7 +6,29 @@
     <title>Task Manager</title>
   </head>
   <body>
-    <aside>
+    <button
+      type="button"
+      class="sidebar-toggle"
+      aria-label="Toggle sidebar"
+      aria-controls="sidebar"
+      aria-expanded="false"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </button>
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="sidebar">
       <div class="brand-container">
         <svg
           xmlns="http://www.w3.org/2000/svg"
